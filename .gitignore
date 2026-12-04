@@ -1,0 +1,11 @@
+# 抖音开发者工具的安装目录（不要移动/删除，也不要打包）
+@bytedminiprogram-ide/
+
+# 开发期自测脚本，不参与上传
+dev/
+
+# 依赖与杂项
+node_modules/
+.git/
+*.log
+.DS_Store

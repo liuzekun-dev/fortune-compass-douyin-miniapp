@@ -1,0 +1,133 @@
+/* ============ 设计变量 ============ */
+page {
+  --ink: #14120F;
+  --ink-2: #1C1915;
+  --ink-3: #262119;
+  --paper: #F2EBDC;
+  --paper-dim: #C9BFA9;
+  --muted: #8C8272;
+  --gold: #C8A063;
+  --gold-2: #E2CB98;
+  --gold-deep: #8A6B33;
+  --line: rgba(200, 160, 99, 0.22);
+  --line-strong: rgba(200, 160, 99, 0.45);
+  --jade: #8FA98F;
+  --clay: #B4795E;
+
+  background: var(--ink);
+  color: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, button, input, picker, scroll-view, canvas, image {
+  box-sizing: border-box;
+}
+
+/* ============ 通用 ============ */
+.page-wrap {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 40rpx calc(60rpx + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.paper-grain {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 12%, rgba(200, 160, 99, 0.10), transparent 46%),
+    radial-gradient(circle at 84% 86%, rgba(143, 169, 143, 0.07), transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.018), transparent 70%);
+}
+
+.hair {
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+.serif {
+  font-family: 'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', 'STSong', serif;
+}
+
+.caps {
+  font-size: 20rpx;
+  letter-spacing: 6rpx;
+  color: var(--muted);
+}
+
+.txt-gold { color: var(--gold-2); }
+.txt-dim { color: var(--paper-dim); }
+.txt-muted { color: var(--muted); }
+
+/* 主按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #D7B479, #B98D4A);
+  color: #221B10;
+  font-size: 32rpx;
+  letter-spacing: 8rpx;
+  font-weight: 600;
+  box-shadow: 0 10rpx 30rpx rgba(200, 160, 99, 0.18);
+}
+.btn-primary.is-disabled {
+  background: #2C2620;
+  color: #6B6152;
+  box-shadow: none;
+}
+.btn-primary:active { opacity: 0.86; }
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: 6rpx;
+  border: 1rpx solid var(--line-strong);
+  color: var(--gold-2);
+  font-size: 28rpx;
+  letter-spacing: 4rpx;
+  background: transparent;
+}
+.btn-ghost:active { background: rgba(200, 160, 99, 0.08); }
+
+/* 卡片 */
+.card {
+  position: relative;
+  border: 1rpx solid var(--line);
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, rgba(38, 33, 25, 0.92), rgba(28, 25, 21, 0.92));
+  padding: 36rpx 32rpx;
+}
+
+/* 角标装饰 */
+.corner-mark::before,
+.corner-mark::after {
+  content: '';
+  position: absolute;
+  width: 18rpx;
+  height: 18rpx;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.7;
+}
+.corner-mark::before {
+  left: -1rpx;
+  top: -1rpx;
+  border-width: 2rpx 0 0 2rpx;
+}
+.corner-mark::after {
+  right: -1rpx;
+  bottom: -1rpx;
+  border-width: 0 2rpx 2rpx 0;
+}

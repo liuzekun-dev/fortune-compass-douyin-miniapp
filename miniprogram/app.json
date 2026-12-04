@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/form/form",
+    "pages/spin/spin",
+    "pages/result/result",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarTitleText": "运程解析",
+    "navigationBarBackgroundColor": "#14120F",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#14120F",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "networkTimeout": {
+    "request": 10000
+  }
+}

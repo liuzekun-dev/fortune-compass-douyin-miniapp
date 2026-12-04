@@ -1,0 +1,66 @@
+<view class="page-wrap about-page">
+  <view class="paper-grain"></view>
+
+  <view class="head">
+    <view class="caps">关于</view>
+    <view class="head-title serif">运程解析</view>
+    <view class="head-desc">一个把传统命理排盘规则，做成一眼能读懂的年度提示的小工具。</view>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="block strong">
+    <view class="block-title">
+      <text class="bt-dot"></text>
+      <text>重要说明</text>
+    </view>
+    <view tt:for="{{disclaimer}}" tt:key="*this" class="dc-item">{{item}}</view>
+  </view>
+
+  <!-- 计算方法 -->
+  <view class="block">
+    <view class="block-title">
+      <text class="bt-dot"></text>
+      <text>我们是怎么算的</text>
+    </view>
+
+    <view tt:for="{{methods}}" tt:key="key" class="method">
+      <view class="m-title">{{item.title}}</view>
+      <view class="m-text">{{item.text}}</view>
+    </view>
+  </view>
+
+  <!-- 隐私 -->
+  <view class="block">
+    <view class="block-title">
+      <text class="bt-dot"></text>
+      <text>隐私与数据</text>
+    </view>
+    <view class="privacy-item">
+      <view class="pi-k">不需要登录</view>
+      <view class="pi-v">打开即用，不获取手机号、不获取抖音账号信息。</view>
+    </view>
+    <view class="privacy-item">
+      <view class="pi-k">不上传</view>
+      <view class="pi-v">全部计算在你的手机本地完成，小程序不发起任何网络请求。</view>
+    </view>
+    <view class="privacy-item">
+      <view class="pi-k">本地存储</view>
+      <view class="pi-v">仅在你选择「继续上次」时，把上次填写的生日信息存在本机，可随时通过下方按钮清除。</view>
+    </view>
+    <view class="clear-btn" bindtap="onClear">清除本机记录</view>
+  </view>
+
+  <!-- 常见问题 -->
+  <view class="block">
+    <view class="block-title">
+      <text class="bt-dot"></text>
+      <text>常见问题</text>
+    </view>
+    <view tt:for="{{faqs}}" tt:key="q" class="faq">
+      <view class="fq">{{item.q}}</view>
+      <view class="fa">{{item.a}}</view>
+    </view>
+  </view>
+
+  <view class="version">版本 1.0.0</view>
+</view>

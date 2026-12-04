@@ -1,0 +1,204 @@
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 30rpx;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  text-align: center;
+  padding-top: 20rpx;
+}
+
+.brand {
+  margin-top: 26rpx;
+  font-size: 84rpx;
+  letter-spacing: 16rpx;
+  text-indent: 16rpx;
+  color: var(--paper);
+  font-weight: 500;
+  text-shadow: 0 0 46rpx rgba(200, 160, 99, 0.28);
+}
+
+.hero-sub {
+  margin-top: 22rpx;
+  font-size: 26rpx;
+  color: var(--paper-dim);
+  letter-spacing: 2rpx;
+  line-height: 1.9;
+}
+
+.hero-sub-2 {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 4rpx;
+}
+
+/* 罗盘装饰 */
+.compass-wrap {
+  position: relative;
+  width: 380rpx;
+  height: 380rpx;
+  margin: 46rpx auto 10rpx;
+}
+
+.compass-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-1 {
+  width: 380rpx;
+  height: 380rpx;
+  border: 1rpx dashed rgba(200, 160, 99, 0.28);
+  animation: spin 60s linear infinite;
+}
+
+.ring-2 {
+  width: 300rpx;
+  height: 300rpx;
+  border: 1rpx solid rgba(200, 160, 99, 0.24);
+  box-shadow: inset 0 0 60rpx rgba(200, 160, 99, 0.08);
+}
+
+.ring-3 {
+  width: 208rpx;
+  height: 208rpx;
+  border: 1rpx solid rgba(200, 160, 99, 0.34);
+  background: radial-gradient(circle, rgba(200, 160, 99, 0.12), transparent 70%);
+  animation: pulse 5s ease-in-out infinite;
+}
+
+.compass-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 92rpx;
+  color: var(--gold-2);
+  opacity: 0.92;
+  text-shadow: 0 0 40rpx rgba(200, 160, 99, 0.5);
+}
+
+.compass-tag {
+  position: absolute;
+  font-size: 22rpx;
+  color: var(--gold);
+  opacity: 0.75;
+  font-family: 'Songti SC', serif;
+}
+
+.tag-n { left: 50%; top: 6rpx; transform: translateX(-50%); }
+.tag-e { right: 8rpx; top: 50%; transform: translateY(-50%); }
+.tag-s { left: 50%; bottom: 6rpx; transform: translateX(-50%); }
+.tag-w { left: 8rpx; top: 50%; transform: translateY(-50%); }
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ---------- 步骤 ---------- */
+.steps {
+  margin-top: 30rpx;
+  padding: 0 8rpx;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0;
+}
+
+.step + .step {
+  border-top: 1rpx solid rgba(200, 160, 99, 0.10);
+}
+
+.step-no {
+  flex: 0 0 56rpx;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--gold-2);
+  border: 1rpx solid var(--line-strong);
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.step-t {
+  font-size: 30rpx;
+  color: var(--paper);
+  letter-spacing: 2rpx;
+}
+
+.step-d {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+/* ---------- 隐私 ---------- */
+.privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 34rpx 0 8rpx;
+}
+
+.privacy-icon {
+  color: var(--jade);
+  font-size: 24rpx;
+  margin-right: 12rpx;
+}
+
+.privacy-txt {
+  font-size: 23rpx;
+  color: var(--muted);
+  letter-spacing: 1rpx;
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  margin-top: auto;
+  padding-top: 36rpx;
+}
+
+.last-record {
+  margin-top: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23rpx;
+  color: var(--muted);
+}
+
+.last-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--jade);
+  margin-right: 12rpx;
+}
+
+.foot {
+  text-align: center;
+  padding: 40rpx 0 10rpx;
+}
+
+.foot-link {
+  font-size: 22rpx;
+  color: #6B6152;
+  border-bottom: 1rpx solid #3A342A;
+  padding-bottom: 4rpx;
+}

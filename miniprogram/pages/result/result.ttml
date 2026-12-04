@@ -1,0 +1,291 @@
+<view class="page-wrap result-page" tt:if="{{ready}}">
+  <view class="paper-grain"></view>
+
+  <!-- ============ 1. 页头 ============ -->
+  <view class="hero">
+    <view class="hero-top">
+      <view class="caps">2027 · 丁未 · 流年解析</view>
+      <view class="hero-badge" bindtap="onOpenShare">分享卡</view>
+    </view>
+
+    <view class="hero-name">
+      <text class="hn-txt serif">{{name}}</text>
+      <text class="hn-sub">{{genderText}}</text>
+    </view>
+
+    <view class="hero-meta">{{birthText}} · {{lunarText}} · {{shengxiao}}年 · {{constellation}}</view>
+
+    <!-- 总评 -->
+    <view class="overall corner-mark">
+      <view class="overall-left">
+        <view class="overall-label">流年总评</view>
+        <view class="overall-level serif">{{level}}</view>
+        <view class="overall-tone">{{toneText}}</view>
+      </view>
+      <view class="overall-right">
+        <view class="ring-chart">
+          <view class="ring-inner serif">{{score}}</view>
+        </view>
+        <view class="overall-combo">{{comboText}}</view>
+      </view>
+    </view>
+
+    <view class="summary">{{summary}}</view>
+
+    <view class="keywords">
+      <view tt:for="{{keywords}}" tt:key="*this" class="kw">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- ============ 2. 五大领域 ============ -->
+  <view class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">五域解析</view>
+      <view class="sec-sub">点击展开细节</view>
+    </view>
+
+    <view tt:for="{{fields}}" tt:key="key" class="field-card corner-mark {{item.open ? 'is-open' : ''}}" bindtap="onToggleField" data-key="{{item.key}}">
+      <view class="fc-head">
+        <view class="fc-icon serif {{item.toneClass}}">{{item.icon}}</view>
+        <view class="fc-main">
+          <view class="fc-row">
+            <text class="fc-name">{{item.name}}</text>
+            <text class="fc-level {{item.toneClass}}">{{item.level}}</text>
+            <text class="fc-score">{{item.score}}</text>
+          </view>
+          <view class="fc-sub">{{item.sub}}</view>
+          <view class="bar">
+            <view class="bar-fill {{item.toneClass}}" style="width: {{item.score}}%"></view>
+          </view>
+        </view>
+        <view class="fc-arrow {{item.open ? 'is-open' : ''}}">›</view>
+      </view>
+
+      <view tt:if="{{item.open}}" class="fc-body">
+        <view class="fc-text">{{item.text}}</view>
+        <view class="fc-action">
+          <text class="fc-action-label">可执行</text>
+          <text class="fc-action-txt">{{item.action}}</text>
+        </view>
+
+        <!-- 八月趋势 -->
+        <view class="trend">
+          <view class="trend-title">月度趋势</view>
+          <view class="trend-bars">
+            <view tt:for="{{item.months}}" tt:for-item="m" tt:key="index" class="tb">
+              <view class="tb-bar">
+                <view class="tb-fill {{m.toneClass}}" style="height: {{m.h}}%;"></view>
+              </view>
+              <view class="tb-label">{{m.short}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 3. 命盘 ============ -->
+  <view class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">命盘</view>
+      <view class="sec-sub">{{dayMaster}}日主 · {{strength}}</view>
+    </view>
+
+    <view class="chart-card corner-mark">
+      <view class="pillars">
+        <view tt:for="{{pillars}}" tt:key="pos" class="pillar">
+          <view class="pl-pos">{{item.pos}}</view>
+          <view class="pl-god">{{item.tenGod}}</view>
+          <view class="pl-char serif pl-gan wx-{{item.ganWxKey}}">{{item.ganName}}</view>
+          <view class="pl-char serif pl-zhi wx-{{item.zhiWxKey}}">{{item.zhiName}}</view>
+          <view class="pl-hid">{{item.hiddenText}}</view>
+          <view class="pl-cs">{{item.changSheng}}</view>
+        </view>
+      </view>
+
+      <!-- 五行分布 -->
+      <view class="wx-block">
+        <view class="wx-title">五行分布</view>
+        <view class="wx-list">
+          <view tt:for="{{wuxing}}" tt:key="name" class="wx-item">
+            <view class="wx-name wx-t-{{item.key}}">{{item.name}}</view>
+            <view class="wx-bar">
+              <view class="wx-fill wx-t-{{item.key}}" style="width: {{item.pct}}%;"></view>
+            </view>
+            <view class="wx-val">{{item.text}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="ys-block">
+        <view class="ys-row">
+          <text class="ys-k">喜用</text>
+          <text class="ys-v good">{{favorableText}}</text>
+        </view>
+        <view class="ys-row">
+          <text class="ys-k">忌神</text>
+          <text class="ys-v bad">{{unfavorableText}}</text>
+        </view>
+        <view class="ys-row">
+          <text class="ys-k">依据</text>
+          <text class="ys-v">{{yongshenReason}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 4. 大运 ============ -->
+  <view class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">大运</view>
+      <view class="sec-sub">{{yun.startDesc}} · {{yun.forward}}</view>
+    </view>
+
+    <view class="yun-card corner-mark">
+      <view class="yun-current">
+        <view class="yc-label">2027 所处大运</view>
+        <view class="yc-name serif">{{yun.current}}</view>
+        <view class="yc-range">{{yun.range}}</view>
+        <view class="yc-god">{{yun.ganGod}} · {{yun.zhiGod}}<text class="yc-favor favor-{{yun.favorKey}}">{{yun.favorText}}</text></view>
+      </view>
+      <scroll-view class="yun-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <view class="yun-track">
+          <view tt:for="{{yun.list}}" tt:key="name" class="yun-item {{item.isCurrent ? 'is-current' : ''}}">
+            <view class="yi-name serif">{{item.name}}</view>
+            <view class="yi-year">{{item.startYear}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ============ 5. 流年互动 ============ -->
+  <view tt:if="{{interactions.length}}" class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">流年互动</view>
+      <view class="sec-sub">丁未与你命局的呼应</view>
+    </view>
+    <view class="inter-list">
+      <view tt:for="{{interactions}}" tt:key="title" class="inter-item">
+        <view class="ii-tag ii-{{item.typeKey}}">{{item.type}}</view>
+        <view class="ii-body">
+          <view class="ii-title">{{item.title}}</view>
+          <view class="ii-text">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 6. 年度提醒 ============ -->
+  <view class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">年度提醒</view>
+    </view>
+
+    <view tt:if="{{highlights.length}}" class="hi-block">
+      <view class="sub-title">值得发力的方向</view>
+      <view tt:for="{{highlights}}" tt:key="name" class="hi-item">
+        <text class="hi-name">{{item.name}}</text>
+        <text class="hi-text">{{item.text}}</text>
+      </view>
+    </view>
+
+    <view tt:if="{{cautions.length}}" class="hi-block">
+      <view class="sub-title">需要多留一分耐心</view>
+      <view tt:for="{{cautions}}" tt:key="name" class="hi-item">
+        <text class="ca-name">{{item.name}}</text>
+        <text class="hi-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 7. 宜忌 ============ -->
+  <view class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">宜与忌</view>
+      <view class="sec-sub">{{luck.wuxingText}}</view>
+    </view>
+    <view class="onj">
+      <view class="onj-col">
+        <view class="onj-head good">宜</view>
+        <view tt:for="{{luck.good}}" tt:key="*this" class="onj-item">{{item}}</view>
+      </view>
+      <view class="onj-col">
+        <view class="onj-head bad">忌</view>
+        <view tt:for="{{luck.bad}}" tt:key="*this" class="onj-item">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="lucky">
+      <view class="lucky-item">
+        <view class="lk-label">幸运色</view>
+        <view class="lk-val">{{luck.color}}</view>
+      </view>
+      <view class="lucky-item">
+        <view class="lk-label">方位</view>
+        <view class="lk-val">{{luck.direction}}</view>
+      </view>
+      <view class="lucky-item">
+        <view class="lk-label">数字</view>
+        <view class="lk-val">{{luck.number}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 8. 月度 ============ -->
+  <view class="section">
+    <view class="sec-head">
+      <view class="sec-title serif">2027 月度概览</view>
+      <view class="sec-sub">按月查看节奏</view>
+    </view>
+    <view class="month-grid">
+      <view tt:for="{{months}}" tt:key="index" class="month-cell {{item.toneClass}}">
+        <view class="mc-name">{{item.name}}</view>
+        <view class="mc-score serif">{{item.score}}</view>
+        <view class="mc-level">{{item.level}}</view>
+        <view class="mc-best">宜{{item.best}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 9. 免责 ============ -->
+  <view class="disclaimer">
+    <view class="dc-title">说明</view>
+    <view tt:for="{{disclaimer}}" tt:key="*this" class="dc-item">{{item}}</view>
+  </view>
+
+  <!-- ============ 操作区 ============ -->
+  <view class="actions">
+    <view class="btn-primary" bindtap="onOpenShare">生 成 分 享 卡</view>
+    <view class="act-row">
+      <view class="btn-ghost act-btn" bindtap="onAgain">重新填写</view>
+      <view class="btn-ghost act-btn" bindtap="onBackHome">回到首页</view>
+    </view>
+  </view>
+
+  <view class="foot-note">运程解析 · 仅供文化解读参考</view>
+</view>
+
+<!-- 加载中 -->
+<view tt:if="{{!ready}}" class="loading-page">
+  <view class="paper-grain"></view>
+  <view class="loading-txt">{{loadingText}}</view>
+</view>
+
+<!-- 分享卡弹层 -->
+<view tt:if="{{showShare}}" class="share-mask" catchtap="onCloseShare">
+  <view class="share-panel" catchtap="noop">
+    <view class="sp-head">
+      <text class="sp-title serif">分享卡</text>
+      <text class="sp-close" bindtap="onCloseShare">×</text>
+    </view>
+    <view class="sp-canvas-wrap">
+      <canvas type="2d" id="share" class="sp-canvas" style="width: {{shareW}}px; height: {{shareH}}px;"></canvas>
+    </view>
+    <view class="sp-tips">长按图片或点击下方按钮保存</view>
+    <view class="sp-actions">
+      <view class="btn-primary sp-btn" bindtap="onSaveCard">保 存 图 片</view>
+      <view class="btn-ghost sp-btn2" bindtap="onShareDirect">发给朋友</view>
+    </view>
+  </view>
+</view>

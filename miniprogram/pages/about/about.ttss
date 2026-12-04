@@ -1,0 +1,154 @@
+.about-page {
+  padding-top: 30rpx;
+}
+
+.head {
+  padding-bottom: 36rpx;
+}
+
+.head-title {
+  margin-top: 16rpx;
+  font-size: 52rpx;
+  color: var(--paper);
+  letter-spacing: 4rpx;
+}
+
+.head-desc {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.9;
+  color: var(--muted);
+  text-align: justify;
+}
+
+.block {
+  margin-bottom: 24rpx;
+  padding: 30rpx 28rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, rgba(34, 29, 23, 0.85), rgba(24, 21, 17, 0.85));
+}
+
+.block.strong {
+  border-color: rgba(180, 121, 94, 0.38);
+  background: linear-gradient(180deg, rgba(58, 40, 32, 0.5), rgba(26, 21, 18, 0.9));
+}
+
+.block-title {
+  display: flex;
+  align-items: center;
+  font-size: 29rpx;
+  color: var(--paper);
+  letter-spacing: 2rpx;
+  margin-bottom: 22rpx;
+}
+
+.bt-dot {
+  width: 8rpx;
+  height: 24rpx;
+  margin-right: 14rpx;
+  border-radius: 2rpx;
+  background: linear-gradient(180deg, #E2CB98, #8A6B33);
+}
+
+.dc-item {
+  position: relative;
+  padding-left: 22rpx;
+  margin-bottom: 14rpx;
+  font-size: 23rpx;
+  line-height: 1.85;
+  color: var(--paper-dim);
+  text-align: justify;
+}
+
+.dc-item::before {
+  content: '·';
+  position: absolute;
+  left: 4rpx;
+  color: var(--gold);
+}
+
+.method {
+  margin-bottom: 22rpx;
+}
+
+.method:last-child {
+  margin-bottom: 0;
+}
+
+.m-title {
+  font-size: 25rpx;
+  color: var(--gold-2);
+  margin-bottom: 6rpx;
+}
+
+.m-text {
+  font-size: 23rpx;
+  line-height: 1.85;
+  color: var(--muted);
+  text-align: justify;
+}
+
+.privacy-item {
+  display: flex;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid rgba(200, 160, 99, 0.08);
+}
+
+.pi-k {
+  flex: 0 0 168rpx;
+  font-size: 24rpx;
+  color: var(--gold-2);
+}
+
+.pi-v {
+  flex: 1;
+  font-size: 23rpx;
+  line-height: 1.75;
+  color: var(--muted);
+  text-align: justify;
+}
+
+.clear-btn {
+  margin-top: 24rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #C99C86;
+  border: 1rpx solid rgba(180, 121, 94, 0.42);
+  border-radius: 6rpx;
+}
+
+.clear-btn:active {
+  background: rgba(180, 121, 94, 0.12);
+}
+
+.faq {
+  margin-bottom: 22rpx;
+}
+
+.faq:last-child {
+  margin-bottom: 0;
+}
+
+.fq {
+  font-size: 25rpx;
+  color: var(--paper);
+  margin-bottom: 6rpx;
+}
+
+.fa {
+  font-size: 23rpx;
+  line-height: 1.85;
+  color: var(--muted);
+  text-align: justify;
+}
+
+.version {
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #4A443A;
+  letter-spacing: 2rpx;
+}

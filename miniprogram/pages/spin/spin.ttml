@@ -1,0 +1,54 @@
+<view class="page-wrap spin-page">
+  <view class="paper-grain"></view>
+
+  <!-- 顶部信息 -->
+  <view class="top">
+    <view class="caps">STEP 02 / 03 · 排盘</view>
+    <view class="who">
+      <text class="who-name serif">{{name}}</text>
+      <text class="who-meta">{{genderText}} · {{birthText}}</text>
+    </view>
+  </view>
+
+  <!-- 罗盘 -->
+  <view class="compass-stage">
+    <view class="aura {{phase === 'done' ? 'aura-done' : ''}}"></view>
+    <canvas
+      type="2d"
+      id="compass"
+      class="compass-canvas"
+      style="width: {{canvasSize}}px; height: {{canvasSize}}px;"
+    ></canvas>
+    <view tt:if="{{phase === 'done'}}" class="seal serif">成</view>
+  </view>
+
+  <!-- 进度文案 -->
+  <view class="progress">
+    <view class="step-list">
+      <view tt:for="{{steps}}" tt:key="key" class="step-row {{item.state}}">
+        <view class="step-dot"></view>
+        <view class="step-text serif">{{item.text}}</view>
+        <view tt:if="{{item.state === 'done'}}" class="step-ok">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果摘要 / 按钮 -->
+  <view class="bottom">
+    <block tt:if="{{phase === 'done'}}">
+      <view class="done-panel {{showDone ? 'is-in' : ''}}">
+        <view class="done-year">2027 · 丁未</view>
+        <view class="done-combo serif">{{comboText}}</view>
+        <view class="done-tip">命盘转动完成，为你展开这一年的指引</view>
+        <view class="btn-primary" bindtap="onGoResult">查 看 解 析</view>
+      </view>
+    </block>
+    <block tt:else>
+      <view class="loading-tip">
+        <text class="loading-dots">·</text>
+        <text>{{tipText}}</text>
+      </view>
+      <view class="btn-ghost skip" bindtap="onSkip">跳过动画</view>
+    </block>
+  </view>
+</view>

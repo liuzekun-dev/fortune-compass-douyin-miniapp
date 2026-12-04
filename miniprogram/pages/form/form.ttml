@@ -1,0 +1,131 @@
+<view class="page-wrap">
+  <view class="paper-grain"></view>
+
+  <view class="head">
+    <view class="caps">STEP 01 / 03 · 生辰</view>
+    <view class="head-title serif">告诉我你的时间坐标</view>
+    <view class="head-desc">姓名只用于称呼，不会上传，也不会与他人分享。</view>
+  </view>
+
+  <!-- 姓名 -->
+  <view class="field">
+    <view class="field-label">
+      <text class="field-name">姓名</text>
+      <text class="field-hint">用于结果页称呼</text>
+    </view>
+    <view class="input-wrap {{focusField === 'name' ? 'is-focus' : ''}}">
+      <input
+        class="input"
+        value="{{name}}"
+        placeholder="请输入姓名或称呼"
+        placeholder-class="ph"
+        maxlength="12"
+        bindinput="onNameInput"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+        data-field="name"
+      />
+      <text tt:if="{{name}}" class="input-clear" bindtap="onClearName">×</text>
+    </view>
+  </view>
+
+  <!-- 性别 -->
+  <view class="field">
+    <view class="field-label">
+      <text class="field-name">性别</text>
+      <text class="field-hint">决定大运顺逆</text>
+    </view>
+    <view class="seg">
+      <view class="seg-item {{gender === 'male' ? 'is-active' : ''}}" bindtap="onGender" data-g="male">
+        <text class="seg-ch serif">乾</text>
+        <text class="seg-t">男</text>
+      </view>
+      <view class="seg-item {{gender === 'female' ? 'is-active' : ''}}" bindtap="onGender" data-g="female">
+        <text class="seg-ch serif">坤</text>
+        <text class="seg-t">女</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 出生日期 -->
+  <view class="field">
+    <view class="field-label">
+      <text class="field-name">出生日期</text>
+      <text class="field-hint">{{lunarPreview}}</text>
+    </view>
+    <picker mode="date" value="{{date}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onDateChange">
+      <view class="picker-box {{focusField === 'date' ? 'is-focus' : ''}}">
+        <view class="picker-val">
+          <text class="picker-num serif">{{dateY}}</text>
+          <text class="picker-unit">年</text>
+          <text class="picker-num serif">{{dateM}}</text>
+          <text class="picker-unit">月</text>
+          <text class="picker-num serif">{{dateD}}</text>
+          <text class="picker-unit">日</text>
+          <text class="picker-week">{{weekday}}</text>
+        </view>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 出生时间 -->
+  <view class="field">
+    <view class="field-label">
+      <text class="field-name">出生时间</text>
+      <text class="field-hint">不确定可选择「时辰不详」</text>
+    </view>
+    <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+      <view class="picker-box {{focusField === 'time' ? 'is-focus' : ''}}">
+        <view class="picker-val">
+          <text class="picker-num serif">{{time}}</text>
+          <text class="picker-shichen">{{shichen}}</text>
+        </view>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="unknown-row">
+      <view class="checkbox {{unknownTime ? 'is-checked' : ''}}" bindtap="onToggleUnknown">
+        <text tt:if="{{unknownTime}}" class="checkbox-tick">✓</text>
+      </view>
+      <text class="unknown-txt" bindtap="onToggleUnknown">时辰不详（按午时起盘，精度略有影响）</text>
+    </view>
+  </view>
+
+  <!-- 真太阳时 -->
+  <view class="field">
+    <view class="switch-row">
+      <view class="switch-info">
+        <view class="field-name">真太阳时校正</view>
+        <view class="switch-desc">按出生地经度修正时差，精度更高</view>
+      </view>
+      <switch checked="{{trueSolar}}" color="#C8A063" bindchange="onToggleSolar" />
+    </view>
+
+    <view tt:if="{{trueSolar}}" class="city-box">
+      <view class="city-label">出生地区（常用经度）</view>
+      <view class="city-list">
+        <view
+          tt:for="{{cities}}"
+          tt:key="name"
+          class="city-item {{city === item.name ? 'is-active' : ''}}"
+          bindtap="onCity"
+          data-name="{{item.name}}"
+          data-lng="{{item.lng}}"
+        >{{item.name}}</view>
+      </view>
+      <view class="city-note">当前经度 {{longitude}}°，时差 {{solarOffsetText}}</view>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view tt:if="{{error}}" class="err">{{error}}</view>
+
+  <view class="spacer"></view>
+
+  <view class="cta">
+    <view class="btn-primary {{canSubmit ? '' : 'is-disabled'}}" bindtap="onSubmit">转 动 命 盘</view>
+    <view class="cta-note">点击即表示已阅读 <text class="cta-link" bindtap="onAbout">说明与免责声明</text></view>
+  </view>
+</view>

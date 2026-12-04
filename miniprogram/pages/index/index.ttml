@@ -1,0 +1,73 @@
+<view class="page-wrap">
+  <view class="paper-grain"></view>
+
+  <!-- 顶部：品牌与年份 -->
+  <view class="hero">
+    <view class="caps">2027 · 丁未 · 流年解析</view>
+
+    <view class="brand serif">运程解析</view>
+
+    <view class="hero-sub">
+      输入姓名与生辰，转动命盘
+      <view class="hero-sub-2">读一读属于你的丁未年</view>
+    </view>
+
+    <!-- 静态罗盘装饰 -->
+    <view class="compass-wrap">
+      <view class="compass-ring ring-1"></view>
+      <view class="compass-ring ring-2"></view>
+      <view class="compass-ring ring-3"></view>
+      <view class="compass-core serif">未</view>
+      <view class="compass-tag tag-n">生</view>
+      <view class="compass-tag tag-e">克</view>
+      <view class="compass-tag tag-s">我</view>
+      <view class="compass-tag tag-w">者</view>
+    </view>
+  </view>
+
+  <!-- 三步说明 -->
+  <view class="steps">
+    <view class="step">
+      <view class="step-no serif">一</view>
+      <view class="step-txt">
+        <view class="step-t">填生辰</view>
+        <view class="step-d">姓名 · 性别 · 出生年月日时</view>
+      </view>
+    </view>
+    <view class="step">
+      <view class="step-no serif">二</view>
+      <view class="step-txt">
+        <view class="step-t">转命盘</view>
+        <view class="step-d">二十四山、十二长生、十神依次归位</view>
+      </view>
+    </view>
+    <view class="step">
+      <view class="step-no serif">三</view>
+      <view class="step-txt">
+        <view class="step-t">看流年</view>
+        <view class="step-d">财运 · 事业 · 感情 · 健康 · 人际</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="hair"></view>
+
+  <!-- 隐私说明 -->
+  <view class="privacy">
+    <text class="privacy-icon">◎</text>
+    <text class="privacy-txt">无需登录 · 不上传 · 数据只存在你的手机里</text>
+  </view>
+
+  <!-- 主按钮 -->
+  <view class="cta">
+    <view class="btn-primary" bindtap="onStart">开 始 解 析</view>
+    <view class="last-record" tt:if="{{last}}" bindtap="onResume">
+      <text class="last-dot"></text>
+      <text>继续上次：{{last.name}} · {{last.birthText}}</text>
+    </view>
+  </view>
+
+  <view class="foot" bindtap="onAbout">
+    <text class="foot-link">关于运程解析与说明</text>
+  </view>
+</view>
