@@ -1,0 +1,77 @@
+<view class="gate-mask {{visible ? 'is-visible' : ''}}" catchtap="onCancel">
+  <view class="gate-panel {{visible ? 'is-in' : ''}}" catchtap="noop">
+    <view class="gate-grip"></view>
+
+    <!-- 标题 -->
+    <view class="gate-head">
+      <view class="gate-seal serif">验</view>
+      <view class="gate-title serif">验证手机号后查看解析</view>
+      <view class="gate-sub">你的命盘已排好，验证一次即可解锁完整解读</view>
+    </view>
+
+    <!-- 权益说明 -->
+    <view class="gate-perks">
+      <view class="perk">
+        <text class="perk-icon">◇</text>
+        <view class="perk-body">
+          <text class="perk-t">完整五大领域解析</text>
+          <text class="perk-d">财运 / 事业 / 感情 / 健康 / 人际</text>
+        </view>
+      </view>
+      <view class="perk">
+        <text class="perk-icon">◇</text>
+        <view class="perk-body">
+          <text class="perk-t">月度趋势与年度宜忌</text>
+          <text class="perk-d">12 个月节奏一览</text>
+        </view>
+      </view>
+      <view class="perk">
+        <text class="perk-icon">◇</text>
+        <view class="perk-body">
+          <text class="perk-t">验证后本设备长期有效</text>
+          <text class="perk-d">无需重复授权</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 错误 -->
+    <view tt:if="{{error}}" class="gate-error">{{error}}</view>
+
+    <!-- 协议勾选 -->
+    <view class="gate-agree">
+      <view class="cb {{agreed ? 'is-on' : ''}}" catchtap="onAgreeChange">
+        <text tt:if="{{agreed}}" class="cb-tick">✓</text>
+      </view>
+      <view class="gate-agree-txt">
+        <text catchtap="onAgreeChange">我已阅读并同意</text>
+        <text class="gate-link" catchtap="onOpenAgreement">《用户协议》</text>
+        <text catchtap="onAgreeChange">与</text>
+        <text class="gate-link" catchtap="onOpenPrivacy">《隐私政策》</text>
+      </view>
+    </view>
+
+    <!-- 主按钮：官方一键获取手机号 -->
+    <block tt:if="{{agreed}}">
+      <button
+        class="gate-btn"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onGetPhoneNumber"
+        disabled="{{loading}}"
+      >
+        <text tt:if="{{!loading}}">{{actionText}}</text>
+        <text tt:else class="gate-loading">正在验证…</text>
+      </button>
+    </block>
+    <block tt:else>
+      <view class="gate-btn is-disabled" catchtap="onGuardTap">
+        <text>{{actionText}}</text>
+      </view>
+    </block>
+
+    <view class="gate-cancel" catchtap="onCancel">暂不授权，返回</view>
+
+    <view class="gate-note">
+      手机号仅用于验证身份，加密存储，不对外提供
+    </view>
+  </view>
+</view>

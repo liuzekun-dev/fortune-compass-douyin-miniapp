@@ -224,3 +224,28 @@
   font-size: 23rpx;
   color: var(--muted);
 }
+
+.done-tip-lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A99A7C;
+}
+
+.lock-icon {
+  color: var(--gold);
+  margin-right: 10rpx;
+  font-size: 20rpx;
+}
+
+.auth-banner {
+  margin: -18rpx 0 26rpx;
+  padding: 14rpx 22rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #C99C86;
+  background: rgba(180, 121, 94, 0.10);
+  border-left: 4rpx solid #B4795E;
+  border-radius: 4rpx;
+  text-align: left;
+}

@@ -2,6 +2,8 @@ const bazi = require('../../utils/bazi.js');
 const fortune = require('../../utils/fortune.js');
 const { drawCompass, normalizeGods } = require('../../utils/compass.js');
 const storage = require('../../utils/storage.js');
+const auth = require('../../utils/auth.js');
+const CONFIG = require('../../utils/config.js');
 
 const STEPS = [
   { key: 'a', text: '起四柱 · 校准节气' },
@@ -29,7 +31,12 @@ Page({
     showDone: false,
     comboText: '',
     steps: STEPS.map((s, i) => ({ key: s.key, text: s.text, state: i === 0 ? 'active' : '' })),
-    tipText: TIPS[0]
+    tipText: TIPS[0],
+    /** 是否已通过手机号验证 */
+    verified: false,
+    /** 授权弹层 */
+    showAuth: false,
+    banner: ''
   },
 
   onLoad(options) {
@@ -68,9 +75,12 @@ Page({
       const ring = [];
       for (let i = 0; i < 12; i++) ring.push(four[i % 4]);
       this.tenGods = ring;
-      app.globalData.reading = reading;
       storage.saveLast(profile, { score: reading.score, level: reading.level });
       this.setData({ comboText: reading.year.comboText });
+
+      // ⚠️ 关键：未通过手机号验证前，不把结果写进 globalData
+      // 这样即使用户用其他方式跳到结果页，结果页也会去服务端校验并拦回
+      app.globalData.reading = null;
     } catch (e) {
       console.error('[spin] 排盘失败', e);
       tt.showToast({ title: '排盘出了点问题，请重试', icon: 'none' });
@@ -79,6 +89,23 @@ Page({
     }
 
     this.initCanvas();
+    this.checkAuth();
+  },
+
+  /** 查询当前设备是否已通过手机号验证（以服务端为准） */
+  checkAuth() {
+    if (!CONFIG.AUTH_REQUIRED) {
+      this.setData({ verified: true });
+      return;
+    }
+    auth.checkVerified()
+      .then((r) => {
+        this.setData({ verified: !!r.verified, banner: '' });
+      })
+      .catch(() => {
+        // 网络异常不阻塞观看动画，点击时再提示
+        this.setData({ verified: false });
+      });
   },
 
   onReady() {
@@ -237,13 +264,51 @@ Page({
   },
 
   /* ---------------- 交互 ---------------- */
+
+  /** 点击「查看解析」：先验证，通过后才放出结果 */
   onGoResult() {
     if (!this.reading) {
       tt.redirectTo({ url: '/pages/result/result' });
       return;
     }
-    getApp().globalData.reading = this.reading;
+
+    if (!CONFIG.AUTH_REQUIRED || this.data.verified) {
+      this.unlockAndGo();
+      return;
+    }
+
+    // 未验证：打开授权弹层
+    this.setData({ showAuth: true, banner: '' });
+  },
+
+  /** 验证成功后真正放行 */
+  unlockAndGo() {
+    const app = getApp();
+    app.globalData.reading = this.reading;
+    app.globalData.verified = true;
+    this.setData({ verified: true, showAuth: false });
     tt.redirectTo({ url: '/pages/result/result' });
+  },
+
+  onAuthSuccess(e) {
+    const detail = e && e.detail ? e.detail : {};
+    this.setData({ showAuth: false, verified: true });
+    tt.showToast({ title: '验证成功', icon: 'success', duration: 1200 });
+    setTimeout(() => this.unlockAndGo(), 320);
+  },
+
+  onAuthClose() {
+    this.setData({ showAuth: false, banner: '未验证手机号，暂时无法查看解析结果' });
+    // 回到可重试状态：让底部按钮重新出现
+    this.setData({ phase: 'done', showDone: true });
+  },
+
+  onOpenAgreement() {
+    tt.navigateTo({ url: '/pages/about/about?anchor=agreement' });
+  },
+
+  onOpenPrivacy() {
+    tt.navigateTo({ url: '/pages/about/about?anchor=privacy' });
   },
 
   onSkip() {

@@ -1,11 +1,24 @@
-# 抖音开发者工具的安装目录（不要移动/删除，也不要打包）
+# 抖音开发者工具的安装目录（工具本体，约 1GB，不打包）
 @bytedminiprogram-ide/
 
-# 开发期自测脚本，不参与上传
+# 开发期自测脚本（不进入小程序代码包）
 dev/
 
-# 依赖与杂项
+# 依赖
 node_modules/
-.git/
+
+# 后端运行时产物（配置与用户数据不入库）
+server/.env
+server/.env.*
+!server/.env.example
+server/data/
+server/*.db
+server/*.log
+
+# 备份目录
+*-backup-*/
+
+# 杂项
 *.log
 .DS_Store
+Thumbs.db

@@ -39,8 +39,15 @@
       <view class="done-panel {{showDone ? 'is-in' : ''}}">
         <view class="done-year">2027 · 丁未</view>
         <view class="done-combo serif">{{comboText}}</view>
-        <view class="done-tip">命盘转动完成，为你展开这一年的指引</view>
-        <view class="btn-primary" bindtap="onGoResult">查 看 解 析</view>
+        <view tt:if="{{verified}}" class="done-tip">命盘转动完成，为你展开这一年的指引</view>
+        <view tt:else class="done-tip done-tip-lock">
+          <text class="lock-icon">◇</text>
+          <text>命盘已就绪，验证手机号后查看完整解析</text>
+        </view>
+        <view tt:if="{{banner}}" class="auth-banner">{{banner}}</view>
+        <view class="btn-primary" bindtap="onGoResult">
+          {{verified ? '查 看 解 析' : '验 证 并 查 看'}}
+        </view>
       </view>
     </block>
     <block tt:else>
@@ -51,4 +58,13 @@
       <view class="btn-ghost skip" bindtap="onSkip">跳过动画</view>
     </block>
   </view>
+
+  <!-- 手机号授权弹层 -->
+  <auth-gate
+    visible="{{showAuth}}"
+    bindsuccess="onAuthSuccess"
+    bindclose="onAuthClose"
+    bindopenagreement="onOpenAgreement"
+    bindopenprivacy="onOpenPrivacy"
+  />
 </view>

@@ -44,8 +44,8 @@
     <view class="step">
       <view class="step-no serif">三</view>
       <view class="step-txt">
-        <view class="step-t">看流年</view>
-        <view class="step-d">财运 · 事业 · 感情 · 健康 · 人际</view>
+        <view class="step-t">验证查看</view>
+        <view class="step-d">验证手机号后解锁完整解析</view>
       </view>
     </view>
   </view>
@@ -55,7 +55,7 @@
   <!-- 隐私说明 -->
   <view class="privacy">
     <text class="privacy-icon">◎</text>
-    <text class="privacy-txt">无需登录 · 不上传 · 数据只存在你的手机里</text>
+    <text class="privacy-txt">出生信息仅存本机 · 手机号加密存储 · 不对外提供</text>
   </view>
 
   <!-- 主按钮 -->

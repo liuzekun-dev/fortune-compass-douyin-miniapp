@@ -2,6 +2,8 @@ const bazi = require('../../utils/bazi.js');
 const fortune = require('../../utils/fortune.js');
 const storage = require('../../utils/storage.js');
 const shareCard = require('../../utils/share.js');
+const auth = require('../../utils/auth.js');
+const CONFIG = require('../../utils/config.js');
 
 const WX_KEY = { 木: 'wood', 火: 'fire', 土: 'earth', 金: 'metal', 水: 'water' };
 const TONE_CLASS = { 上升: 'tone-up', 平稳: 'tone-flat', 调整: 'tone-down' };
@@ -15,20 +17,69 @@ Page({
     loadingText: '正在解读命盘…',
     showShare: false,
     shareW: 300,
-    shareH: 480
+    shareH: 480,
+    showAuth: false,
+    phoneMask: ''
   },
 
-  onLoad() {
+  onLoad(options) {
     const app = getApp();
-    let reading = app.globalData.reading;
     const profile = app.globalData.profile || (storage.getLast() && storage.getLast().profile);
 
-    if (!reading) {
-      if (!profile) {
-        this.setData({ ready: false, loadingText: '没有找到你的信息，正在返回…' });
-        setTimeout(() => tt.redirectTo({ url: '/pages/form/form' }), 900);
-        return;
+    if (!profile) {
+      this.setData({ ready: false, loadingText: '没有找到你的信息，正在返回…' });
+      setTimeout(() => tt.redirectTo({ url: '/pages/form/form' }), 900);
+      return;
+    }
+
+    // ⚠️ 服务端校验：没通过手机号验证就不放行，直接回输入页
+    this.gateThenInit(profile);
+  },
+
+  /** 先过服务端验证，再渲染 */
+  gateThenInit(profile) {
+    if (!CONFIG.AUTH_REQUIRED) {
+      this.init(profile);
+      return;
+    }
+
+    this.setData({ loadingText: '正在校验…' });
+
+    auth.checkVerified()
+      .then((r) => {
+        if (r.verified) {
+          this.setData({ phoneMask: r.phoneMask || '' });
+          this.init(profile);
+        } else {
+          this.rejectToVerify('请先验证手机号');
+        }
+      })
+      .catch((e) => {
+        // 网络异常：也回退，避免绕过
+        this.rejectToVerify(e && e.code === 'NETWORK' ? '网络异常，请检查网络' : '验证状态异常', true);
+      });
+  },
+
+  rejectToVerify(reason, keepProfile) {
+    const app = getApp();
+    app.globalData.reading = null;
+    this.setData({ ready: false, loadingText: reason + '，正在返回…' });
+    tt.showToast({ title: reason, icon: 'none' });
+    setTimeout(() => {
+      if (keepProfile === false) {
+        tt.redirectTo({ url: '/pages/form/form' });
+      } else {
+        // 回到转盘页，那里会弹出授权层
+        tt.redirectTo({ url: '/pages/spin/spin' });
       }
+    }, 900);
+  },
+
+  init(profile) {
+    const app = getApp();
+    let reading = app.globalData.reading;
+
+    if (!reading) {
       try {
         const chart = bazi.buildChart(profile, {
           useTrueSolar: !!profile.useTrueSolar,
@@ -45,7 +96,27 @@ Page({
     }
 
     this.reading = reading;
+    this.profile = profile;
     this.buildView(reading);
+  },
+
+  /* ---------------- 结果页内的二次授权（token 中途失效时） ---------------- */
+  onReauthSuccess() {
+    this.setData({ showAuth: false });
+    if (this.profile) this.gateThenInit(this.profile);
+  },
+
+  onReauthClose() {
+    this.setData({ showAuth: false });
+    this.rejectToVerify('未验证手机号', true);
+  },
+
+  onOpenAgreement() {
+    tt.navigateTo({ url: '/pages/about/about?anchor=agreement' });
+  },
+
+  onOpenPrivacy() {
+    tt.navigateTo({ url: '/pages/about/about?anchor=privacy' });
   },
 
   buildView(r) {

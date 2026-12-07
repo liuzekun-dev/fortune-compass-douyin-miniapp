@@ -289,3 +289,12 @@
     </view>
   </view>
 </view>
+
+<!-- token 中途失效时的二次授权 -->
+<auth-gate
+  visible="{{showAuth}}"
+  bindsuccess="onReauthSuccess"
+  bindclose="onReauthClose"
+  bindopenagreement="onOpenAgreement"
+  bindopenprivacy="onOpenPrivacy"
+/>

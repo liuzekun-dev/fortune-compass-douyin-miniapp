@@ -152,3 +152,43 @@
   color: #4A443A;
   letter-spacing: 2rpx;
 }
+
+/* ---------- 隐私政策 / 用户协议 ---------- */
+.pv-updated {
+  font-size: 20rpx;
+  color: #5E5646;
+  margin-bottom: 20rpx;
+}
+
+.pv-sec {
+  margin-bottom: 22rpx;
+}
+
+.pv-sec:last-child {
+  margin-bottom: 0;
+}
+
+.pv-h {
+  font-size: 25rpx;
+  color: var(--gold-2);
+  margin-bottom: 10rpx;
+  letter-spacing: 1rpx;
+}
+
+.pv-p {
+  font-size: 23rpx;
+  line-height: 1.85;
+  color: var(--muted);
+  text-align: justify;
+  margin-bottom: 10rpx;
+}
+
+.pv-b {
+  color: var(--paper-dim);
+}
+
+.clear-btn.ghost {
+  margin-top: 16rpx;
+  color: #8C8272;
+  border-color: rgba(200, 160, 99, 0.22);
+}

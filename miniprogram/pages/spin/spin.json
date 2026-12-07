@@ -2,5 +2,8 @@
   "navigationBarTitleText": "排盘中",
   "navigationBarBackgroundColor": "#14120F",
   "navigationBarTextStyle": "white",
-  "disableScroll": true
+  "disableScroll": true,
+  "usingComponents": {
+    "auth-gate": "/components/auth-gate/auth-gate"
+  }
 }

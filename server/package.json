@@ -1,0 +1,24 @@
+{
+  "name": "yuncheng-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "运程解析 · 抖音小程序后端（手机号验证 + 会话管理）",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/run-tests.js",
+    "test:admin": "node test/admin-tests.js",
+    "test:all": "node test/run-tests.js && node test/admin-tests.js",
+    "genkey": "node scripts/gen-key.js",
+    "db": "node scripts/show-db.js",
+    "db:reveal": "node scripts/show-db.js --reveal",
+    "db:stats": "node scripts/show-db.js --stats",
+    "db:json": "node scripts/show-db.js --json",
+    "admin": "node scripts/admin.js"
+  },
+  "dependencies": {}
+}

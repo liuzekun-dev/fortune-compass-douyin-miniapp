@@ -8,12 +8,89 @@
   </view>
 
   <!-- 免责声明 -->
-  <view class="block strong">
+  <view class="block strong" id="disclaimer">
     <view class="block-title">
       <text class="bt-dot"></text>
       <text>重要说明</text>
     </view>
     <view tt:for="{{disclaimer}}" tt:key="*this" class="dc-item">{{item}}</view>
+  </view>
+
+  <!-- 隐私政策 -->
+  <view class="block" id="privacy">
+    <view class="block-title">
+      <text class="bt-dot"></text>
+      <text>隐私政策</text>
+    </view>
+    <view class="pv-updated">更新日期：2026 年 12 月 7 日</view>
+
+    <view class="pv-sec">
+      <view class="pv-h">一、我们收集哪些信息</view>
+      <view class="pv-p">为了向你展示完整解析结果，本小程序会收集以下信息：</view>
+      <view class="pv-p">
+        <text class="pv-b">1. 手机号</text>：在你点击「授权并查看」并同意本政策后，通过抖音官方提供的「一键获取手机号」能力获得。仅用于验证身份、识别你已通过校验，不会用于营销短信、不会转售或提供给任何第三方。
+      </view>
+      <view class="pv-p">
+        <text class="pv-b">2. 抖音账号标识（openid）</text>：通过抖音登录能力获取的匿名标识，用于把你的验证状态和设备关联，不含你的昵称、头像、粉丝等社交信息。
+      </view>
+      <view class="pv-p">
+        <text class="pv-b">3. 你填写的姓名与出生信息</text>：仅保存在你的手机本地，<text class="pv-b">不会上传到服务器</text>。命盘计算完全在你的设备上完成。
+      </view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">二、我们如何存储手机号</view>
+      <view class="pv-p">你的手机号在服务器端以 <text class="pv-b">AES-256-GCM 加密</text>后存储，数据库<text class="pv-b">不保存明文</text>；另外保存一个不可逆的哈希值，仅用于判断是否为同一手机号。</view>
+      <view class="pv-p">小程序本地<text class="pv-b">只保存一个访问凭证（Token）</text>和脱敏后的号码（如 138****8888），不保存手机号明文。</view>
+      <view class="pv-p">验证凭证默认有效期 90 天，到期后需重新授权。</view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">三、我们不会做的事</view>
+      <view class="pv-p">· 不会向第三方出售、出租或共享你的手机号</view>
+      <view class="pv-p">· 不会发送营销或推广短信</view>
+      <view class="pv-p">· 不会收集你的通讯录、位置、相册等无关权限</view>
+      <view class="pv-p">· 不会把你的出生信息上传服务器</view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">四、你的权利</view>
+      <view class="pv-p">· <text class="pv-b">查询与删除</text>：你可以通过下方「清除本机记录」清除本地数据；如需删除服务器端保存的手机号记录，可通过下方联系方式提出，我们将在 15 个工作日内处理。</view>
+      <view class="pv-p">· <text class="pv-b">撤回授权</text>：你可以在抖音 App 的授权管理中取消本小程序的授权。</view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">五、联系我们</view>
+      <view class="pv-p">如对本政策有疑问，可通过小程序内的「联系客服」入口与我们联系。</view>
+    </view>
+  </view>
+
+  <!-- 用户协议 -->
+  <view class="block" id="agreement">
+    <view class="block-title">
+      <text class="bt-dot"></text>
+      <text>用户协议</text>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">一、服务内容</view>
+      <view class="pv-p">本小程序依据传统命理排盘规则，为你生成 2027 丁未年的运势解读，属于民俗文化娱乐内容。</view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">二、使用前提</view>
+      <view class="pv-p">查看完整解析结果前，需要完成一次手机号验证。验证仅用于确认使用者身份，不构成任何付费或会员关系。</view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">三、免责</view>
+      <view class="pv-p">解析结果不构成医疗、投资、法律或人生决策建议。你应基于现实条件与专业意见自行决策，由此产生的后果由你自行承担。</view>
+    </view>
+
+    <view class="pv-sec">
+      <view class="pv-h">四、禁止行为</view>
+      <view class="pv-p">不得利用本小程序从事违法违规活动，不得攻击、爬取或以自动化方式批量获取服务。</view>
+    </view>
   </view>
 
   <!-- 计算方法 -->
@@ -29,25 +106,27 @@
     </view>
   </view>
 
-  <!-- 隐私 -->
+  <!-- 数据管理 -->
   <view class="block">
     <view class="block-title">
       <text class="bt-dot"></text>
-      <text>隐私与数据</text>
+      <text>数据管理</text>
     </view>
     <view class="privacy-item">
-      <view class="pi-k">不需要登录</view>
-      <view class="pi-v">打开即用，不获取手机号、不获取抖音账号信息。</view>
+      <view class="pi-k">手机号</view>
+      <view class="pi-v">加密存储在服务器，用于校验身份。仅返回脱敏号码。</view>
     </view>
     <view class="privacy-item">
-      <view class="pi-k">不上传</view>
-      <view class="pi-v">全部计算在你的手机本地完成，小程序不发起任何网络请求。</view>
+      <view class="pi-k">验证状态</view>
+      <view class="pi-v" tt:if="{{phoneMask}}">当前设备已验证：{{phoneMask}}</view>
+      <view class="pi-v" tt:else>当前设备尚未验证手机号。</view>
     </view>
     <view class="privacy-item">
-      <view class="pi-k">本地存储</view>
-      <view class="pi-v">仅在你选择「继续上次」时，把上次填写的生日信息存在本机，可随时通过下方按钮清除。</view>
+      <view class="pi-k">本机数据</view>
+      <view class="pi-v">仅保存上次填写的生日信息与访问凭证，可随时清除。</view>
     </view>
     <view class="clear-btn" bindtap="onClear">清除本机记录</view>
+    <view class="clear-btn ghost" bindtap="onLogout">退出验证状态</view>
   </view>
 
   <!-- 常见问题 -->
@@ -62,5 +141,5 @@
     </view>
   </view>
 
-  <view class="version">版本 1.0.0</view>
+  <view class="version">版本 1.1.0</view>
 </view>
